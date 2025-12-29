@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Cake Designer</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    body{background:#fff;color:#333;scroll-behavior:smooth}
+    header{position:fixed;top:0;width:100%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:100}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:15px 40px}
+    nav h1{color:#d63384}
+    nav ul{display:flex;gap:25px;list-style:none}
+    nav ul li a{text-decoration:none;color:#333;font-weight:500}
+    nav ul li a:hover{color:#d63384}
+
+    section{min-height:100vh;padding:120px 60px;animation:fade .6s ease}
+
+/* Page background colors */
+#home{background:#fff0f6;} /* very light pink */
+#design{
+  height: 400px; /* adjust as needed */
+      background-image: url("cakeimage6.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;       /* scales image to fill section */
+      background-position: center;  /* centers the image */
+      color: rgb(0, 0, 0);                 /* text color for contrast */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+} /* lavender */
+#products{background:#fc89df;} /* light peach */
+#about{background:#f0fdf4;} /* mint */
+#contact{background-image: url("aerial-city-view-p83u5jdzdjgesbxo.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;       /* scales image to fill section */
+      background-position: center;  /* centers the image */
+      color: rgb(0, 0, 0);                 /* text color for contrast */
+      display: flex;
+      align-items: center;
+      justify-content: center;} /* soft gray */
+    @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    .home{display:flex;align-items:center;justify-content:space-between}
+    .home img{width:420px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+    .btn{padding:14px 30px;border:none;background:#d63384;color:#fff;border-radius:30px;cursor:pointer;font-size:16px}
+    .btn:hover{background:#b52a6d}
+
+    form{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:800px}
+    form input,form select,form textarea{padding:12px;border-radius:8px;border:1px solid #ccc}
+    form button{grid-column:span 2}
+
+    .result img{max-width:400px;border-radius:20px;margin-top:20px}
+
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+    .card{background:#fff;padding:20px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+    .card img{width:100%;border-radius:15px}
+
+    .contact{display:flex;gap:40px;align-items:center}
+    .contact img{width:380px;border-radius:20px}
+    textarea{grid-column:span 2}
+
+    footer{background:#111;color:#fff;text-align:center;padding:30px}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1>CakeAI</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#design">Design Cake</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="home">
+  <div>
+    <h2>Design Your Dream Cake</h2><br>
+    <p>AI powered custom cake designer</p><br>
+    <button class="btn" onclick="location.href='#design'">Start Designing</button>
+  </div>
+  <img src="woman-adding-fig-piece-classic-cake-decorated-with-figs-syrup_140725-5270.avif" />
+</section>
+<center>
+<section id="design">
+  <h2>Custom Cake Design</h2><br><br/>
+  <form onsubmit="generateCake(event)">
+    <input id="flavour" placeholder="Flavour" required />
+    <input id="tier" placeholder="Tier" required />
+    <input id="layer" placeholder="Layer" />
+    <input id="shape" placeholder="Shape" />
+    <input id="frosting" placeholder="Frosting" />
+    <input id="decoration" placeholder="Decoration" />
+    <input id="occasion" placeholder="Occasion" />
+    <button class="btn">Generate Cake Image</button>
+  </form>
+  <div class="result" id="result"></div>
+</section>
+</center>
+
+<section id="products">
+  <h2>Our Products</h2><br>
+  <div class="products">
+    <div class="card"><img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f"><h3>Chocolate Cake</h3><p>₹800</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1562440499-64c9a111f713"><h3>Vanilla Cake</h3><p>₹700</p></div>
+    <div class="card"><img src="Red-Velvet-Cake_0014s.jpg"><h3>Red Velvet</h3><p>₹900</p></div>
+  </div>
+</section>
+
+<center>
+<section id="contact" class="contact">
+  <form action="mailto:shereenfathima085@gmail.com" method="post" enctype="text/plain">
+    <input name="name" placeholder="Your Name" required />
+    <input name="email" placeholder="Your Email" required />
+    <textarea name="message" placeholder="Your Feedback"></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+</section>
+</center>
+
+<footer>
+  <p>© 2025 CakeAI | Project Website | Designed by Shereen</p>
+</footer>
+
+<script>
+function generateCake(e){
+  e.preventDefault();
+  const prompt=`custom cake ${flavour.value} flavour ${tier.value} tier ${layer.value} layers ${shape.value} shape ${frosting.value} frosting ${decoration.value} decoration for ${occasion.value}`;
+  const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`;
+  result.innerHTML=`<img src='${url}' /><br><br><button class='btn' onclick='sendWhatsApp("${url}")'>Send</button>`;
+}
+
+function sendWhatsApp(img){
+  const text=`Custom Cake Order\nImage: ${img}`;
+  window.open(`https://wa.me/6379478139?text=${encodeURIComponent(text)}`);
+}
+</script>
+</body>
+</html>
